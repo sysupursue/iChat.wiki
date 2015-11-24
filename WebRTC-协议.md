@@ -8,7 +8,7 @@ Session Traversal Utilities for NAT,一个发现你的公共地址和解决在�
 
 
 ###NAT
-Network Address Translation , 用于给你的设备分配一个公共IP地址。router拥有一个公共的IP地址和连接到这个router所有的设备将会f分配一个私有IP地址。请求通过唯一端口将私有的IP地址转送给router的公共地址。这样你就不需要为每一个设备分配一个公共IP地址，也仍可以在因特网上被发现。
+Network Address Translation , 用于给你的设备分配一个公共IP地址。router拥有一个公共的IP地址和连接到这个router所有的设备将会f分配一个私有IP地址。请求通过唯一端口将私有的IP地址转送给router的公共地址。这样你就不需要为每一个设备分配一个公共IP地址，也仍可以在因特网上被发现。[NAT详细介绍](https://zh.wikipedia.org/wiki/%E7%BD%91%E7%BB%9C%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2)
 
 一些路由在谁能连接网络设备上会做出限制，这也表明即使我们拥有通过STUN服务器找到的公共IP地址，也不能创建一个连接。在这种情况下我们需要转用TURN
 
