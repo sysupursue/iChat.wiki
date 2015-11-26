@@ -9,6 +9,6 @@ var value = sessionDescription.type;
 sessionDescription.type = value;
 ```
 #####常见值
-_**offer**
-_**answer**
-_**preanswer**
+_ **offer**
+_ **answer**
+_ **preanswer**
