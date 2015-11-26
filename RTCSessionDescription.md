@@ -37,4 +37,25 @@ v=0
  a=rtpmap:32 MPV/90000
 ```
 
+###方法
+**RTCSessionDescription（）**
+**RTCSessionDescription.toJSON()**：返回对象的JSON description
 
+###栗子🌰
+```
+signalingChannel.onmessage = function (evt) {
+    if (!pc)
+        start(false);
+
+    var message = JSON.parse(evt.data);
+    if (message.sdp)
+        pc.setRemoteDescription(new RTCSessionDescription(message.sdp), function () {
+            // if we received an offer, we need to answer
+            if (pc.remoteDescription.type == "offer")
+                pc.createAnswer(localDescCreated, logError);
+        }, logError);
+    else
+        pc.addIceCandidate(new RTCIceCandidate(message.candidate),
+            function () {}, logError);
+};
+```
