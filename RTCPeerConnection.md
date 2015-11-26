@@ -36,7 +36,7 @@ function endCall(){
 ```
 
 ###初始化一个通话
-如果你是那个首先发起通话的人，那么你需要使用navgator.getUserMedia()来获取到视频流，然后把该流添加到RTCPeerConnection。完成这个后，调用`RTCPeerConnection.createOffer()`方法来创建一个offer，配置这个offer,然后通过之前建立好的连接将其发送到服务器。
+如果你是那个首先发起通话的人，那么你需要使用navgator.getUserMedia()来获取到视频流，然后把该流添加到RTCPeerConnection。一旦完成这个，调用`RTCPeerConnection.createOffer()`方法来创建一个offer，配置这个offer,然后通过之前建立好的连接将其发送到服务器。
 
 ```
 // 1、从服务器获取朋友列表
@@ -48,6 +48,24 @@ navigator.getUserMedia({audio:true,video:true},function(stream){
     pc.createOffer(function(offer){
         pc.setLocalDescription(new RTCSessionSescription(offer),function(){
             // send the offer to a server to be forwarded to the friend you're calling.
+        },error);
+    },error);
+});
+```
+
+###应答通话
+反过来讲，那个朋友
+```
+var offer = getOfferFromFrind();
+navigator.getUserMedia({video:true},function(stream){
+    pc.onaddstream({stream:stream});
+    pc.addStream(stream);
+
+    pc.setRemoteDescription(new RTCSessionSescription(offer),function(){
+        pc.createAnswer(function(answer){
+            pc.setLocalDescription(new RTCSessionSescription(answer),function(){
+                 // send the answer to a server to be forwarded back to the caller (you)
+             },error);
         },error);
     },error);
 });
