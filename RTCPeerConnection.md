@@ -33,5 +33,22 @@ function endCall(){
 
     pc.close();
 }
+```
 
+###初始化一个通话
+如果你是那个首先发起通话的人，那么你需要使用navgator.getUserMedia()来获取到视频流，然后把该流添加到RTCPeerConnection。完成这个后，调用`RTCPeerConnection.createOffer()`方法来创建一个offer，配置这个offer,然后通过之前建立好的连接将其发送到服务器。
+
+```
+// 1、从服务器获取朋友列表
+// 2、用户选择一个朋友开始点对点连接
+navigator.getUserMedia({audio:true,video:true},function(stream){
+    // 添加本地流并不会触发onaddstream监听器中的回调函数
+    pc.onaddstream({stream:stream});
+    pc.addStream(stream);
+    pc.createOffer(function(offer){
+        pc.setLocalDescription(new RTCSessionSescription(offer),function(){
+            // send the offer to a server to be forwarded to the friend you're calling.
+        },error);
+    },error);
+});
 ```
