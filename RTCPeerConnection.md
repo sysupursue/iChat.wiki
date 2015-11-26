@@ -1,6 +1,6 @@
 ##RTCPeerConnection
 RTCPeerConnection接口是代表本地端与远程端的WebRTC连接。它被用来高效的处理两端的流数据。
-
+```
 var peerConnection = window.RTCPeerConnection || window.mozRTCPeerConnection || 
                        window.webkitRTCPeerConnection || window.msRTCPeerConnection;
 var sessionDescription = window.RTCSessionDescription || window.mozRTCSessionDescription ||
@@ -8,7 +8,7 @@ var sessionDescription = window.RTCSessionDescription || window.mozRTCSessionDes
 
 navigator.getUserMedia = navigator.getUserMedia || navigator.mozGetUserMedia ||
                        navigator.webkitGetUserMedia || navigator.msGetUserMedia;
-
+```
 上述代码可以确保你在各个浏览器上的兼容性
 
 ###基本用法
