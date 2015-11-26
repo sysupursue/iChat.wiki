@@ -39,6 +39,7 @@ v=0
 
 ###方法
 **RTCSessionDescription（）**
+
 **RTCSessionDescription.toJSON()**：返回对象的JSON description
 
 ###栗子🌰
