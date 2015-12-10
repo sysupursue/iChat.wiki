@@ -5,4 +5,22 @@
 - 将媒体流（media）与数据通道(data channel)添加到连接（connection）上
 - 交换会话描述（session description）
 
-![image](file:///Users/roger/Desktop/2DA48745-4684-47BA-ABB7-0FAAA95D12B7.png)
+TOADD WebRTC Session Establishment API View
+TOADD WebRTC API View with Signaling
+
+####获取本地媒体
+getUserMedia（）
+MediaStream API
+
+####设置点对点连接（Peer Connection）
+RTCPeerConnection
+注意有服务器与无服务器时的区别
+
+####交换媒体流和数据
+交换SDP
+
+####关闭连接
+RTCPeerConnection.close()关闭连接
+导致：ICE处理和媒体流停止
+
+###WebRTC 例子实现
