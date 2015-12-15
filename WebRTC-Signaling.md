@@ -42,9 +42,15 @@ WebRTC需要在两个浏览器之间搭建全双工（bi-directional）signaling
 ######Data Channel 传输
 Data Channel一旦在两个浏览器之间建立，就会提供一个直达的、低延时的连接，适用于signaling传输。data channel初始化建立需要分离的signaling 机制，data channel不能用于所有的WebRTC signaling。
 
+data channel的优势：可以缩短连接建立（connection establishment）时间
 
+####Signaling  Protocol
+WebRTC的signaling 协议的选择非常重要
 
+######Signaling 状态机
+注意并不是所有在signaling状态机中的状态需要在浏览器之间交换signaling message的。
 
+使用标准signaling 协议的一个优势就是它的状态机被完整定义了，signaling message包含了路由的有用信息
 
-
+TOADD Signaling 状态机
 
